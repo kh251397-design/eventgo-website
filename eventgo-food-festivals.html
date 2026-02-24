@@ -1,0 +1,1527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EventGO – Food Festivals</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Bitter:wght@300;400;600&family=DM+Mono&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #FAF5EC;
+    --warm-white: #FFF8F0;
+    --amber: #D4782A;
+    --deep-amber: #A85A10;
+    --rust: #C0392B;
+    --forest: #2D4A22;
+    --charcoal: #1C1C1C;
+    --mid: #5C4A32;
+    --light-mid: #9C8060;
+    --gold: #E8B84B;
+    --card-bg: #FFFCF5;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--charcoal);
+    font-family: 'Bitter', serif;
+    overflow-x: hidden;
+  }
+
+  /* HEADER */
+  header {
+    background: var(--charcoal);
+    padding: 0 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 70px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 3px solid var(--amber);
+  }
+
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: 1.7rem;
+    color: var(--cream);
+    letter-spacing: -0.02em;
+  }
+  .logo span { color: var(--amber); }
+
+  nav a {
+    color: var(--light-mid);
+    text-decoration: none;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-left: 2rem;
+    transition: color 0.2s;
+  }
+  nav a:hover { color: var(--gold); }
+
+  /* HERO */
+  .hero {
+    background: var(--charcoal);
+    min-height: 85vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    padding: 10% 5% 8% 8%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    z-index: 2;
+  }
+
+  .hero-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    color: var(--amber);
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 32px;
+    height: 2px;
+    background: var(--amber);
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    line-height: 1.0;
+    color: var(--cream);
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-desc {
+    color: var(--light-mid);
+    font-size: 1.05rem;
+    line-height: 1.7;
+    max-width: 440px;
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--amber);
+    color: white;
+    border: none;
+    padding: 0.9rem 2rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-primary:hover { background: var(--deep-amber); transform: translateY(-2px); }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--cream);
+    border: 1px solid rgba(255,255,255,0.25);
+    padding: 0.9rem 2rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+  .hero-right {
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-right-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    height: 100%;
+    gap: 3px;
+  }
+  .hero-img {
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-img::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.2);
+  }
+  .hi1 { background-image: url('https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=400'); }
+  .hi2 { background-image: url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=400'); }
+  .hi3 { background-image: url('https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=400'); }
+  .hi4 { background-image: url('https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400'); }
+
+  .hero-stats {
+    display: flex;
+    gap: 3rem;
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255,255,255,0.1);
+  }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--gold);
+  }
+  .stat-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--light-mid);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-top: 0.2rem;
+  }
+
+  /* SECTION STYLES */
+  section {
+    padding: 6rem 8%;
+  }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 0.8rem;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--charcoal);
+    margin-bottom: 0.5rem;
+  }
+
+  .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 3rem;
+  }
+
+  /* FILTERS */
+  .filters {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 2.5rem;
+  }
+
+  .filter-btn {
+    background: transparent;
+    border: 1.5px solid #DDD3C2;
+    color: var(--mid);
+    padding: 0.45rem 1.1rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .filter-btn.active, .filter-btn:hover {
+    background: var(--charcoal);
+    border-color: var(--charcoal);
+    color: var(--cream);
+  }
+
+  /* EVENT CARDS */
+  .events-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 2rem;
+  }
+
+  .event-card {
+    background: var(--card-bg);
+    border: 1px solid #E8DFD0;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.25s, box-shadow 0.25s;
+    animation: fadeUp 0.5s ease both;
+  }
+  .event-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 16px 48px rgba(0,0,0,0.12);
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .card-img {
+    height: 210px;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .card-img img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.4s;
+  }
+  .event-card:hover .card-img img { transform: scale(1.05); }
+
+  .card-badge {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    background: var(--amber);
+    color: white;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.7rem;
+  }
+
+  .card-date-chip {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: var(--charcoal);
+    color: var(--cream);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    padding: 0.3rem 0.6rem;
+    text-align: center;
+  }
+  .card-date-chip .day {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    display: block;
+    line-height: 1;
+  }
+
+  .card-body {
+    padding: 1.4rem 1.5rem 1.6rem;
+  }
+
+  .card-meta {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--light-mid);
+    margin-bottom: 0.6rem;
+    display: flex;
+    gap: 1rem;
+  }
+
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--charcoal);
+    margin-bottom: 0.7rem;
+  }
+
+  .card-desc {
+    font-size: 0.88rem;
+    line-height: 1.6;
+    color: var(--mid);
+    font-weight: 300;
+    margin-bottom: 1.2rem;
+  }
+
+  .card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 1rem;
+    border-top: 1px solid #EDE5D8;
+  }
+
+  .card-price {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--forest);
+  }
+  .card-price small {
+    font-family: 'Bitter', serif;
+    font-size: 0.7rem;
+    font-weight: 300;
+    color: var(--light-mid);
+    margin-left: 0.3rem;
+  }
+
+  .card-btn {
+    background: var(--charcoal);
+    color: var(--cream);
+    border: none;
+    padding: 0.55rem 1.2rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .card-btn:hover { background: var(--amber); }
+
+  /* FEATURED EVENT */
+  .featured {
+    background: var(--charcoal);
+    padding: 5rem 8%;
+  }
+  .featured-inner {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 4rem;
+    align-items: center;
+  }
+  .featured-img-wrap {
+    position: relative;
+  }
+  .featured-img {
+    width: 100%;
+    aspect-ratio: 4/3;
+    object-fit: cover;
+    display: block;
+  }
+  .featured-img-accent {
+    position: absolute;
+    bottom: -1.5rem;
+    right: -1.5rem;
+    width: 60%;
+    aspect-ratio: 1;
+    border: 3px solid var(--amber);
+    z-index: -1;
+  }
+
+  .featured .section-label { color: var(--gold); }
+  .featured .section-title { color: var(--cream); font-size: clamp(2rem, 3.5vw, 2.8rem); }
+
+  .featured-details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin: 2rem 0;
+  }
+  .feat-detail-item {}
+  .feat-detail-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--light-mid);
+    margin-bottom: 0.3rem;
+  }
+  .feat-detail-val {
+    font-size: 0.95rem;
+    color: var(--cream);
+    font-weight: 400;
+  }
+
+  .featured-tags {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 2rem;
+  }
+  .tag {
+    border: 1px solid rgba(255,255,255,0.15);
+    color: var(--light-mid);
+    padding: 0.3rem 0.8rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* MAP SECTION */
+  .map-section {
+    background: var(--warm-white);
+    padding: 6rem 8%;
+  }
+  .map-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.6fr;
+    gap: 3rem;
+    align-items: start;
+  }
+  .venue-list { display: flex; flex-direction: column; gap: 1rem; }
+  .venue-item {
+    background: white;
+    border: 1px solid #E8DFD0;
+    padding: 1.2rem 1.4rem;
+    cursor: pointer;
+    border-left: 3px solid transparent;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .venue-item.active { border-left-color: var(--amber); box-shadow: 0 4px 16px rgba(0,0,0,0.07); }
+  .venue-item:hover { border-left-color: var(--gold); }
+  .venue-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+  }
+  .venue-address {
+    font-size: 0.8rem;
+    color: var(--light-mid);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.04em;
+  }
+  .venue-event-name {
+    font-size: 0.78rem;
+    color: var(--amber);
+    margin-top: 0.4rem;
+    font-weight: 600;
+  }
+
+  .map-embed {
+    border: 1px solid #E8DFD0;
+    overflow: hidden;
+    position: relative;
+  }
+  .map-embed iframe {
+    width: 100%;
+    height: 480px;
+    border: none;
+    display: block;
+  }
+  .map-label {
+    background: var(--charcoal);
+    color: var(--cream);
+    padding: 0.6rem 1.2rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* REGISTRATION */
+  .registration {
+    background: var(--cream);
+    padding: 6rem 8%;
+  }
+  .reg-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 5rem;
+    align-items: start;
+  }
+  .reg-info {}
+  .reg-info p {
+    color: var(--mid);
+    font-size: 0.95rem;
+    line-height: 1.7;
+    font-weight: 300;
+    margin-top: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .reg-perks { display: flex; flex-direction: column; gap: 1rem; }
+  .perk {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+  .perk-icon {
+    width: 38px;
+    height: 38px;
+    background: var(--amber);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 1rem;
+  }
+  .perk-text {
+    font-size: 0.88rem;
+    color: var(--mid);
+    line-height: 1.5;
+    padding-top: 0.4rem;
+  }
+  .perk-text strong { color: var(--charcoal); font-weight: 600; }
+
+  /* FORM */
+  .reg-form {
+    background: var(--charcoal);
+    padding: 3rem;
+  }
+  .form-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--cream);
+    margin-bottom: 0.4rem;
+  }
+  .form-subtitle {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--light-mid);
+    margin-bottom: 2rem;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    margin-bottom: 1rem;
+  }
+  .form-group.half { margin-bottom: 0; }
+
+  label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--light-mid);
+  }
+  input, select, textarea {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    color: var(--cream);
+    padding: 0.75rem 1rem;
+    font-family: 'Bitter', serif;
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.2s;
+    width: 100%;
+  }
+  input::placeholder, textarea::placeholder { color: rgba(255,255,255,0.25); }
+  input:focus, select:focus, textarea:focus { border-color: var(--amber); }
+  select option { background: var(--charcoal); color: var(--cream); }
+  textarea { resize: vertical; min-height: 80px; }
+
+  .ticket-selector {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+  }
+  .ticket-opt {
+    border: 1.5px solid rgba(255,255,255,0.12);
+    padding: 0.8rem 0.5rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    label {
+      cursor: pointer;
+      font-family: 'Playfair Display', serif;
+      font-size: 0;
+    }
+  }
+  .ticket-opt:hover, .ticket-opt.selected {
+    border-color: var(--amber);
+    background: rgba(212,120,42,0.12);
+  }
+  .ticket-opt input[type="radio"] { display: none; }
+  .ticket-type {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--light-mid);
+    display: block;
+    margin-bottom: 0.3rem;
+  }
+  .ticket-price-disp {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--cream);
+    display: block;
+  }
+
+  .terms-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.8rem;
+    margin-bottom: 1.5rem;
+  }
+  .terms-row input[type="checkbox"] {
+    width: 16px; height: 16px; flex-shrink: 0; margin-top: 2px;
+    accent-color: var(--amber);
+  }
+  .terms-row label {
+    font-family: 'Bitter', serif;
+    font-size: 0.8rem;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--light-mid);
+    line-height: 1.5;
+    font-weight: 300;
+  }
+  .terms-row label a { color: var(--gold); }
+
+  .submit-btn {
+    width: 100%;
+    background: var(--amber);
+    color: white;
+    border: none;
+    padding: 1rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.82rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .submit-btn:hover { background: var(--deep-amber); transform: translateY(-1px); }
+
+  .success-msg {
+    display: none;
+    background: var(--forest);
+    color: var(--cream);
+    padding: 1.5rem;
+    text-align: center;
+    margin-top: 1rem;
+  }
+  .success-msg.show { display: block; }
+  .success-msg h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    margin-bottom: 0.4rem;
+  }
+  .success-msg p {
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.7);
+    font-weight: 300;
+  }
+
+  /* FOOTER */
+  footer {
+    background: #111;
+    padding: 4rem 8% 2rem;
+    color: var(--light-mid);
+  }
+  .footer-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 3rem;
+    margin-bottom: 3rem;
+  }
+  .footer-brand .logo { color: var(--cream); font-size: 1.4rem; }
+  .footer-brand p {
+    font-size: 0.85rem;
+    font-weight: 300;
+    line-height: 1.6;
+    margin-top: 0.8rem;
+    color: rgba(255,255,255,0.4);
+  }
+  .footer-col h4 {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--cream);
+    margin-bottom: 1.2rem;
+  }
+  .footer-col a {
+    display: block;
+    color: rgba(255,255,255,0.35);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 300;
+    margin-bottom: 0.6rem;
+    transition: color 0.2s;
+  }
+  .footer-col a:hover { color: var(--gold); }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.07);
+    padding-top: 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.06em;
+    color: rgba(255,255,255,0.25);
+  }
+
+  /* MODAL */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.75);
+    z-index: 200;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: var(--card-bg);
+    max-width: 680px;
+    width: 100%;
+    max-height: 85vh;
+    overflow-y: auto;
+    position: relative;
+    animation: modalIn 0.3s ease;
+  }
+  @keyframes modalIn {
+    from { opacity: 0; transform: scale(0.95) translateY(20px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+  .modal-close {
+    position: absolute;
+    top: 1.2rem;
+    right: 1.2rem;
+    width: 36px; height: 36px;
+    background: var(--charcoal);
+    color: var(--cream);
+    border: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    z-index: 10;
+    transition: background 0.2s;
+  }
+  .modal-close:hover { background: var(--rust); }
+  .modal-img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    display: block;
+  }
+  .modal-body { padding: 2rem 2.5rem 2.5rem; }
+  .modal-badge {
+    display: inline-block;
+    background: var(--amber);
+    color: white;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.7rem;
+    margin-bottom: 0.8rem;
+  }
+  .modal-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 1rem;
+  }
+  .modal-meta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    background: var(--cream);
+    padding: 1.2rem;
+    margin-bottom: 1.5rem;
+  }
+  .modal-meta-item {}
+  .modal-meta-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--light-mid);
+    margin-bottom: 0.25rem;
+  }
+  .modal-meta-val { font-size: 0.9rem; color: var(--charcoal); font-weight: 600; }
+  .modal-desc {
+    font-size: 0.92rem;
+    line-height: 1.75;
+    color: var(--mid);
+    font-weight: 300;
+    margin-bottom: 1.5rem;
+  }
+  .modal-highlights {
+    margin-bottom: 1.5rem;
+  }
+  .modal-highlights h4 {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--charcoal);
+    margin-bottom: 0.8rem;
+  }
+  .highlights-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .highlights-list li {
+    font-size: 0.88rem;
+    color: var(--mid);
+    display: flex;
+    gap: 0.6rem;
+    align-items: flex-start;
+  }
+  .highlights-list li::before {
+    content: '→';
+    color: var(--amber);
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .modal-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 1.5rem;
+    border-top: 1px solid #EDE5D8;
+  }
+  .modal-price {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--forest);
+  }
+  .modal-price span {
+    font-family: 'Bitter', serif;
+    font-size: 0.75rem;
+    font-weight: 300;
+    color: var(--light-mid);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-right { height: 300px; }
+    .hero-right-grid { grid-template-columns: 1fr 1fr; }
+    .featured-inner { grid-template-columns: 1fr; }
+    .map-layout { grid-template-columns: 1fr; }
+    .reg-layout { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .form-row { grid-template-columns: 1fr; }
+    section { padding: 4rem 5%; }
+    .featured { padding: 4rem 5%; }
+    .map-section { padding: 4rem 5%; }
+    .registration { padding: 4rem 5%; }
+    .reg-form { padding: 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">Event<span>GO</span></div>
+  <nav>
+    <a href="#events">Events</a>
+    <a href="#featured">Featured</a>
+    <a href="#venues">Venues</a>
+    <a href="#register">Register</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero" style="padding:0;">
+  <div class="hero-left">
+    <div class="hero-eyebrow">2025 Season</div>
+    <h1>Where <em>Flavors</em> Meet Festival</h1>
+    <p class="hero-desc">Discover the most celebrated food festivals across the country. From artisan street food to Michelin-starred tastings — there's a feast waiting for you.</p>
+    <div class="hero-cta">
+      <a href="#events" class="btn-primary">Browse Events</a>
+      <a href="#register" class="btn-outline">Get Tickets</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">42+</div>
+        <div class="stat-label">Events</div>
+      </div>
+      <div>
+        <div class="stat-num">18</div>
+        <div class="stat-label">Cities</div>
+      </div>
+      <div>
+        <div class="stat-num">200k+</div>
+        <div class="stat-label">Attendees</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-right-grid">
+      <div class="hero-img hi1"></div>
+      <div class="hero-img hi2"></div>
+      <div class="hero-img hi3"></div>
+      <div class="hero-img hi4"></div>
+    </div>
+  </div>
+</section>
+
+<!-- EVENTS LISTING -->
+<section id="events">
+  <div class="section-header">
+    <div>
+      <div class="section-label">Upcoming</div>
+      <h2 class="section-title">Food Festival Calendar</h2>
+    </div>
+    <a href="#register" class="btn-primary">Register Now</a>
+  </div>
+
+  <div class="filters">
+    <button class="filter-btn active" onclick="filterEvents('all', this)">All Events</button>
+    <button class="filter-btn" onclick="filterEvents('street', this)">Street Food</button>
+    <button class="filter-btn" onclick="filterEvents('wine', this)">Wine & Dine</button>
+    <button class="filter-btn" onclick="filterEvents('vegan', this)">Plant-Based</button>
+    <button class="filter-btn" onclick="filterEvents('bbq', this)">BBQ & Grill</button>
+    <button class="filter-btn" onclick="filterEvents('seafood', this)">Seafood</button>
+  </div>
+
+  <div class="events-grid" id="events-grid">
+    <!-- Cards injected by JS -->
+  </div>
+</section>
+
+<!-- FEATURED EVENT -->
+<section class="featured" id="featured">
+  <div class="featured-inner">
+    <div class="featured-img-wrap">
+      <img class="featured-img" src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=700" alt="Grand Harvest Gala">
+      <div class="featured-img-accent"></div>
+    </div>
+    <div>
+      <div class="section-label">✦ Featured Event</div>
+      <h2 class="section-title">The Grand Harvest Gala 2025</h2>
+      <div class="featured-tags">
+        <span class="tag">Fine Dining</span>
+        <span class="tag">Wine Pairing</span>
+        <span class="tag">Live Music</span>
+        <span class="tag">Chef's Table</span>
+      </div>
+      <div class="featured-details">
+        <div class="feat-detail-item">
+          <div class="feat-detail-label">Date</div>
+          <div class="feat-detail-val">October 18–20, 2025</div>
+        </div>
+        <div class="feat-detail-item">
+          <div class="feat-detail-label">Location</div>
+          <div class="feat-detail-val">Central Park, New York</div>
+        </div>
+        <div class="feat-detail-item">
+          <div class="feat-detail-label">Capacity</div>
+          <div class="feat-detail-val">5,000 guests/day</div>
+        </div>
+        <div class="feat-detail-item">
+          <div class="feat-detail-label">From</div>
+          <div class="feat-detail-val">$89 per person</div>
+        </div>
+      </div>
+      <p style="color: rgba(255,255,255,0.55); font-size:0.92rem; line-height:1.75; font-weight:300; margin-bottom:2rem;">
+        The most anticipated culinary celebration of the year returns with 80+ chefs, 300+ wines, and immersive tasting experiences under the stars. Join us for three unforgettable evenings.
+      </p>
+      <div style="display:flex; gap:1rem;">
+        <a href="#register" class="btn-primary">Reserve Your Spot</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MAP / VENUES -->
+<section class="map-section" id="venues">
+  <div class="section-header">
+    <div>
+      <div class="section-label">Locations</div>
+      <h2 class="section-title">Festival Venues</h2>
+    </div>
+  </div>
+  <div class="map-layout">
+    <div class="venue-list" id="venue-list">
+      <!-- injected by JS -->
+    </div>
+    <div class="map-embed">
+      <div class="map-label" id="map-venue-label">Central Park, New York City</div>
+      <iframe id="map-iframe"
+        loading="lazy"
+        allowfullscreen
+        referrerpolicy="no-referrer-when-downgrade"
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3021.5!2d-73.9654526!3d40.7828647!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c2589a018531e3%3A0xb9df1f7387a94119!2sCentral%20Park!5e0!3m2!1sen!2sus!4v1"
+        title="Event Venue Map">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<!-- REGISTRATION -->
+<section class="registration" id="register">
+  <div class="reg-layout">
+    <div class="reg-info">
+      <div class="section-label">Get Tickets</div>
+      <h2 class="section-title">Register for an Event</h2>
+      <p>Secure your spot at the most exciting food festivals of 2025. Early bird pricing available for a limited time.</p>
+      <div class="reg-perks">
+        <div class="perk">
+          <div class="perk-icon">🎟</div>
+          <div class="perk-text"><strong>Instant Confirmation</strong><br>Get your e-ticket immediately after booking via email.</div>
+        </div>
+        <div class="perk">
+          <div class="perk-icon">🍽</div>
+          <div class="perk-text"><strong>Tastings Included</strong><br>All general admission tickets include unlimited tasting samples.</div>
+        </div>
+        <div class="perk">
+          <div class="perk-icon">🔄</div>
+          <div class="perk-text"><strong>Easy Transfers</strong><br>Can't make it? Transfer your ticket to a friend for free.</div>
+        </div>
+        <div class="perk">
+          <div class="perk-icon">🎁</div>
+          <div class="perk-text"><strong>Welcome Pack</strong><br>VIP ticket holders receive an exclusive artisan foodie gift bag.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="reg-form">
+      <div class="form-title">Your Details</div>
+      <div class="form-subtitle">Complete the form below</div>
+
+      <div class="form-row">
+        <div class="form-group half">
+          <label for="fname">First Name</label>
+          <input type="text" id="fname" placeholder="Julia">
+        </div>
+        <div class="form-group half">
+          <label for="lname">Last Name</label>
+          <input type="text" id="lname" placeholder="Chen">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" placeholder="julia@example.com">
+      </div>
+
+      <div class="form-group">
+        <label for="phone">Phone Number</label>
+        <input type="tel" id="phone" placeholder="+1 (555) 000-0000">
+      </div>
+
+      <div class="form-group">
+        <label for="event-select">Select Event</label>
+        <select id="event-select">
+          <option value="">— Choose an event —</option>
+          <option>Grand Harvest Gala · Oct 18–20 · New York</option>
+          <option>Brooklyn Street Food Fest · Sep 6–7 · Brooklyn</option>
+          <option>Coastal Seafood Summit · Aug 24 · San Francisco</option>
+          <option>Plant-Based Paradise · Nov 1–2 · Los Angeles</option>
+          <option>Texas BBQ Throwdown · Sep 20 · Austin</option>
+          <option>Napa Valley Wine & Dine · Oct 4–5 · Napa</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label style="margin-bottom:0.7rem; display:block;">Ticket Type</label>
+        <div class="ticket-selector">
+          <div class="ticket-opt selected" onclick="selectTicket(this)">
+            <input type="radio" name="ticket" value="general">
+            <span class="ticket-type">General</span>
+            <span class="ticket-price-disp">$45</span>
+          </div>
+          <div class="ticket-opt" onclick="selectTicket(this)">
+            <input type="radio" name="ticket" value="premium">
+            <span class="ticket-type">Premium</span>
+            <span class="ticket-price-disp">$89</span>
+          </div>
+          <div class="ticket-opt" onclick="selectTicket(this)">
+            <input type="radio" name="ticket" value="vip">
+            <span class="ticket-type">VIP</span>
+            <span class="ticket-price-disp">$149</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group half">
+          <label for="qty">Tickets Qty</label>
+          <select id="qty">
+            <option>1</option><option>2</option><option>3</option>
+            <option>4</option><option>5</option><option>6+</option>
+          </select>
+        </div>
+        <div class="form-group half">
+          <label for="dietary">Dietary Notes</label>
+          <select id="dietary">
+            <option>None</option>
+            <option>Vegetarian</option>
+            <option>Vegan</option>
+            <option>Gluten-Free</option>
+            <option>Nut Allergy</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="notes">Special Requests (optional)</label>
+        <textarea id="notes" placeholder="Accessibility needs, group arrangements..."></textarea>
+      </div>
+
+      <div class="terms-row">
+        <input type="checkbox" id="terms">
+        <label for="terms">I agree to the <a href="#">Terms & Conditions</a> and <a href="#">Privacy Policy</a>. I understand tickets are non-refundable within 7 days of the event.</label>
+      </div>
+
+      <button class="submit-btn" onclick="handleSubmit()">Complete Registration →</button>
+
+      <div class="success-msg" id="success-msg">
+        <h3>🎉 You're Registered!</h3>
+        <p>Check your inbox for your confirmation and e-ticket. See you at the festival!</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="logo">Event<span>GO</span></div>
+      <p>Celebrating the world's finest food cultures through unforgettable festival experiences since 2018.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Discover</h4>
+      <a href="#events">All Events</a>
+      <a href="#featured">Featured</a>
+      <a href="#venues">Venues</a>
+      <a href="#">Past Events</a>
+    </div>
+    <div class="footer-col">
+      <h4>Info</h4>
+      <a href="#">About Us</a>
+      <a href="#">Press</a>
+      <a href="#">Partners</a>
+      <a href="#">Careers</a>
+    </div>
+    <div class="footer-col">
+      <h4>Help</h4>
+      <a href="#">Contact</a>
+      <a href="#">FAQ</a>
+      <a href="#">Refunds</a>
+      <a href="#">Accessibility</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 EventGO. All rights reserved.</span>
+    <span>Made with ♥ for food lovers</span>
+  </div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal-overlay" onclick="closeModal(event)">
+  <div class="modal" id="modal">
+    <button class="modal-close" onclick="closeModalDirect()">✕</button>
+    <img class="modal-img" id="modal-img" src="" alt="">
+    <div class="modal-body">
+      <span class="modal-badge" id="modal-badge"></span>
+      <h2 class="modal-title" id="modal-title"></h2>
+      <div class="modal-meta">
+        <div class="modal-meta-item">
+          <div class="modal-meta-label">Date</div>
+          <div class="modal-meta-val" id="modal-date"></div>
+        </div>
+        <div class="modal-meta-item">
+          <div class="modal-meta-label">Location</div>
+          <div class="modal-meta-val" id="modal-location"></div>
+        </div>
+        <div class="modal-meta-item">
+          <div class="modal-meta-label">Duration</div>
+          <div class="modal-meta-val" id="modal-duration"></div>
+        </div>
+        <div class="modal-meta-item">
+          <div class="modal-meta-label">Expected Attendance</div>
+          <div class="modal-meta-val" id="modal-attendance"></div>
+        </div>
+      </div>
+      <p class="modal-desc" id="modal-desc"></p>
+      <div class="modal-highlights">
+        <h4>Event Highlights</h4>
+        <ul class="highlights-list" id="modal-highlights"></ul>
+      </div>
+      <div class="modal-footer">
+        <div class="modal-price" id="modal-price"></div>
+        <a href="#register" class="btn-primary" onclick="closeModalDirect()">Get Tickets</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const events = [
+  {
+    id: 1,
+    category: 'street',
+    title: 'Brooklyn Street Food Fest',
+    badge: 'Street Food',
+    date: 'Sep 6–7, 2025',
+    day: '06',
+    month: 'SEP',
+    location: 'Brooklyn, NY',
+    price: '$35',
+    desc: 'Over 120 vendors, live DJ stages, and culinary competitions across 5 blocks of Brooklyn.',
+    img: 'https://images.unsplash.com/photo-1533777857889-4be7c70b33f7?w=600',
+    duration: '2 Days',
+    attendance: '25,000+',
+    longDesc: 'The Brooklyn Street Food Fest returns for its 7th year, bringing together the city\'s most beloved food trucks, pop-up kitchens, and artisan vendors. Explore flavors from over 40 countries, watch live cooking battles, and discover emerging culinary talent from across New York.',
+    highlights: ['120+ food vendors from 40 countries', 'Live cooking competition finals', '3 music stages with DJ sets', 'Craft beer & cocktail garden', 'Kids\' cooking workshop']
+  },
+  {
+    id: 2,
+    category: 'wine',
+    title: 'Napa Valley Wine & Dine',
+    badge: 'Wine & Dine',
+    date: 'Oct 4–5, 2025',
+    day: '04',
+    month: 'OCT',
+    location: 'Napa, CA',
+    price: '$125',
+    desc: 'Exclusive vineyard tastings, gourmet pairings, and intimate chef dinners in the heart of wine country.',
+    img: 'https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=600',
+    duration: '2 Days',
+    attendance: '3,500',
+    longDesc: 'An intimate celebration of California\'s finest wines and seasonal cuisine. Guests explore 18 participating wineries, enjoy curated tasting flights, and attend exclusive chef-hosted dinners in breathtaking vineyard settings.',
+    highlights: ['18 participating Napa wineries', 'Chef-hosted vineyard dinners', '200+ wines to taste', 'Sommelier masterclasses', 'Farm-to-table tasting menus']
+  },
+  {
+    id: 3,
+    category: 'seafood',
+    title: 'Coastal Seafood Summit',
+    badge: 'Seafood',
+    date: 'Aug 24, 2025',
+    day: '24',
+    month: 'AUG',
+    location: 'San Francisco, CA',
+    price: '$65',
+    desc: 'Fresh-from-the-dock oysters, crab feasts, and sustainable seafood showcases along the waterfront.',
+    img: 'https://images.unsplash.com/photo-1499678329028-101435549a4e?w=600',
+    duration: '1 Day',
+    attendance: '8,000',
+    longDesc: 'Celebrate the ocean\'s bounty at the Embarcadero with the finest seafood the Pacific has to offer. From raw bars stacked with freshly shucked oysters to whole roasted fish prepared by James Beard nominees, this is a seafood lover\'s dream.',
+    highlights: ['Oyster shucking competitions', 'Sustainable seafood showcase', 'Crab boil stations', 'Fish butchery demos', 'Fisherman\'s wharf boat tours']
+  },
+  {
+    id: 4,
+    category: 'vegan',
+    title: 'Plant-Based Paradise',
+    badge: 'Plant-Based',
+    date: 'Nov 1–2, 2025',
+    day: '01',
+    month: 'NOV',
+    location: 'Los Angeles, CA',
+    price: '$40',
+    desc: 'Two days of innovative plant-forward cuisine, wellness panels, and celebrated vegan chefs.',
+    img: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=600',
+    duration: '2 Days',
+    attendance: '15,000',
+    longDesc: 'LA\'s premier plant-based celebration showcases the most innovative vegan restaurants, brands, and chefs. With cooking demos, wellness panels, and over 80 vendors serving zero-waste plant cuisine, this is food for the future.',
+    highlights: ['80+ plant-based vendors', 'Celebrity chef demo kitchen', 'Zero-waste pledge campaign', 'Wellness & nutrition panels', 'Kids\' plant-based cooking class']
+  },
+  {
+    id: 5,
+    category: 'bbq',
+    title: 'Texas BBQ Throwdown',
+    badge: 'BBQ & Grill',
+    date: 'Sep 20, 2025',
+    day: '20',
+    month: 'SEP',
+    location: 'Austin, TX',
+    price: '$55',
+    desc: 'The legendary pit masters gather for the South\'s biggest BBQ competition and feast.',
+    img: 'https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?w=600',
+    duration: '1 Day',
+    attendance: '12,000',
+    longDesc: 'There\'s smoke in the air and brisket on the block. The Texas BBQ Throwdown brings 60 of the state\'s most acclaimed pit masters to a single venue for the ultimate low-and-slow showdown. Award categories include brisket, ribs, pulled pork, and mystery cut.',
+    highlights: ['60 pit masters competing', 'People\'s Choice Award voting', 'Live music on 2 stages', 'Whiskey & beer garden', 'BBQ pitmaster masterclass']
+  },
+  {
+    id: 6,
+    category: 'street',
+    title: 'Chicago Taste of the City',
+    badge: 'Street Food',
+    date: 'Oct 11–12, 2025',
+    day: '11',
+    month: 'OCT',
+    location: 'Chicago, IL',
+    price: '$30',
+    desc: 'Deep dish, hot dogs, and beyond — Chicago\'s iconic food scene takes over Millennium Park.',
+    img: 'https://images.unsplash.com/photo-1567306226416-28f0efdc88ce?w=600',
+    duration: '2 Days',
+    attendance: '30,000',
+    longDesc: 'From Chicago-style deep dish to elotes, giardiniera, and modern fine dining innovations, the Taste of the City celebrates the full spectrum of Chicago\'s legendary culinary scene. Hundreds of restaurants, one epic weekend.',
+    highlights: ['200+ Chicago restaurants', 'Deep dish pizza contest', 'Chef demos on the main stage', 'Local craft brewery pavilion', 'Night market on Saturday']
+  }
+];
+
+const venues = [
+  {
+    name: 'Central Park, New York',
+    address: 'Central Park, Manhattan, NY 10024',
+    event: 'Grand Harvest Gala',
+    mapSrc: 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3021.5!2d-73.9654526!3d40.7828647!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c2589a018531e3%3A0xb9df1f7387a94119!2sCentral%20Park!5e0!3m2!1sen!2sus!4v1'
+  },
+  {
+    name: 'Prospect Park, Brooklyn',
+    address: 'Prospect Park, Brooklyn, NY 11215',
+    event: 'Brooklyn Street Food Fest',
+    mapSrc: 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3028!2d-73.9694!3d40.6602!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c25b8aa2c5e6ff%3A0x8e2a99c3e49a3a5c!2sProspect%20Park!5e0!3m2!1sen!2sus!4v1'
+  },
+  {
+    name: 'Ferry Building, San Francisco',
+    address: '1 Ferry Building, San Francisco, CA 94111',
+    event: 'Coastal Seafood Summit',
+    mapSrc: 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3153!2d-122.3937!3d37.7955!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8085807ded297e89%3A0x436e3b5f16a9a3d0!2sFerry%20Building%20Marketplace!5e0!3m2!1sen!2sus!4v1'
+  },
+  {
+    name: 'Zilker Park, Austin',
+    address: 'Zilker Park, Austin, TX 78704',
+    event: 'Texas BBQ Throwdown',
+    mapSrc: 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3446!2d-97.7742!3d30.2672!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8644b50040c1e18b%3A0xfca0f4b1e47bcc02!2sZilker%20Park!5e0!3m2!1sen!2sus!4v1'
+  }
+];
+
+function renderEvents(filter = 'all') {
+  const grid = document.getElementById('events-grid');
+  const filtered = filter === 'all' ? events : events.filter(e => e.category === filter);
+  grid.innerHTML = filtered.map((e, i) => `
+    <div class="event-card" style="animation-delay:${i * 0.08}s" onclick="openModal(${e.id})">
+      <div class="card-img">
+        <img src="${e.img}" alt="${e.title}" loading="lazy">
+        <span class="card-badge">${e.badge}</span>
+        <div class="card-date-chip"><span class="day">${e.day}</span>${e.month}</div>
+      </div>
+      <div class="card-body">
+        <div class="card-meta"><span>📍 ${e.location}</span><span>🗓 ${e.date}</span></div>
+        <h3 class="card-title">${e.title}</h3>
+        <p class="card-desc">${e.desc}</p>
+        <div class="card-footer">
+          <div class="card-price">${e.price}<small>/ person</small></div>
+          <button class="card-btn">Details</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function filterEvents(cat, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderEvents(cat);
+}
+
+function openModal(id) {
+  const e = events.find(x => x.id === id);
+  if (!e) return;
+  document.getElementById('modal-img').src = e.img;
+  document.getElementById('modal-badge').textContent = e.badge;
+  document.getElementById('modal-title').textContent = e.title;
+  document.getElementById('modal-date').textContent = e.date;
+  document.getElementById('modal-location').textContent = e.location;
+  document.getElementById('modal-duration').textContent = e.duration;
+  document.getElementById('modal-attendance').textContent = e.attendance;
+  document.getElementById('modal-desc').textContent = e.longDesc;
+  document.getElementById('modal-price').innerHTML = `${e.price} <span>per person</span>`;
+  document.getElementById('modal-highlights').innerHTML = e.highlights.map(h => `<li>${h}</li>`).join('');
+  document.getElementById('modal-overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal(e) {
+  if (e.target === document.getElementById('modal-overlay')) closeModalDirect();
+}
+function closeModalDirect() {
+  document.getElementById('modal-overlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function renderVenues() {
+  const list = document.getElementById('venue-list');
+  list.innerHTML = venues.map((v, i) => `
+    <div class="venue-item ${i === 0 ? 'active' : ''}" onclick="selectVenue(${i}, this)">
+      <div class="venue-name">${v.name}</div>
+      <div class="venue-address">${v.address}</div>
+      <div class="venue-event-name">→ ${v.event}</div>
+    </div>
+  `).join('');
+}
+
+function selectVenue(i, el) {
+  document.querySelectorAll('.venue-item').forEach(v => v.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('map-iframe').src = venues[i].mapSrc;
+  document.getElementById('map-venue-label').textContent = venues[i].name;
+}
+
+function selectTicket(el) {
+  document.querySelectorAll('.ticket-opt').forEach(t => t.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+function handleSubmit() {
+  const fname = document.getElementById('fname').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const eventSel = document.getElementById('event-select').value;
+  const terms = document.getElementById('terms').checked;
+
+  if (!fname || !email || !eventSel) {
+    alert('Please fill in your name, email, and select an event.');
+    return;
+  }
+  if (!terms) {
+    alert('Please agree to the Terms & Conditions to continue.');
+    return;
+  }
+  document.querySelector('.submit-btn').style.display = 'none';
+  document.getElementById('success-msg').classList.add('show');
+  document.getElementById('success-msg').scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+// Init
+renderEvents();
+renderVenues();
+</script>
+
+</body>
+</html>
